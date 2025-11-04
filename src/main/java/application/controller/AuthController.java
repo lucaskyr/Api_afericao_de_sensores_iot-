@@ -1,6 +1,7 @@
 package application.controller;
 
 import application.security.JwtService;
+import com.fasterxml.jackson.annotation.JsonAlias;
 import org.springframework.http.ResponseEntity;
 import org.springframework.security.authentication.AuthenticationManager;
 import org.springframework.security.authentication.UsernamePasswordAuthenticationToken;
@@ -9,7 +10,10 @@ import org.springframework.web.bind.annotation.PostMapping;
 import org.springframework.web.bind.annotation.RequestBody;
 import org.springframework.web.bind.annotation.RestController;
 
-record AuthRequest(String username, String password) {}
+record AuthRequest(
+        @JsonAlias({"nomeDeUsuario", "username"}) String nomeDeUsuario,
+        @JsonAlias({"senha", "password"}) String senha
+) {}
 record AuthResponse(String token) {}
 
 @RestController
@@ -27,7 +31,7 @@ public class AuthController {
     @PostMapping("/auth")
     public ResponseEntity<AuthResponse> authenticate(@RequestBody AuthRequest request) {
         Authentication auth = authenticationManager.authenticate(
-                new UsernamePasswordAuthenticationToken(request.username(), request.password())
+                new UsernamePasswordAuthenticationToken(request.nomeDeUsuario(), request.senha())
         );
         String token = jwtService.generateToken(auth.getName());
         return ResponseEntity.ok(new AuthResponse(token));

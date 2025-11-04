@@ -3,7 +3,6 @@ package application.security;
 import application.repository.UserRepository;
 import org.springframework.context.annotation.Bean;
 import org.springframework.context.annotation.Configuration;
-import org.springframework.http.HttpMethod;
 import org.springframework.security.authentication.AuthenticationManager;
 import org.springframework.security.authentication.ProviderManager;
 import org.springframework.security.authentication.dao.DaoAuthenticationProvider;
@@ -36,10 +35,7 @@ public class SecurityConfig {
             .sessionManagement(sm -> sm.sessionCreationPolicy(SessionCreationPolicy.STATELESS))
             .authorizeHttpRequests(auth -> auth
                     .requestMatchers("/", "/auth").permitAll()
-                    .requestMatchers(HttpMethod.GET, "/afericoes/**").permitAll()
-                    .requestMatchers(HttpMethod.POST, "/afericoes/**").authenticated()
-                    .requestMatchers(HttpMethod.PUT, "/afericoes/**").authenticated()
-                    .requestMatchers(HttpMethod.DELETE, "/afericoes/**").authenticated()
+                    .requestMatchers("/afericoes/**").authenticated()
                     .anyRequest().permitAll()
             )
             .addFilterBefore(jwtAuthFilter, UsernamePasswordAuthenticationFilter.class);
